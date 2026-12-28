@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/jost';
+@import '@fontsource-variable/jost/wght-italic.css';
+
+/* Colores y tipografías del Manual de Marca */
+@theme {
+  --font-titulo: 'Cormorant Garamond Variable', Georgia, serif;
+  --font-sans: 'Jost Variable', system-ui, sans-serif;
+
+  --color-onix: #0a0908;
+  --color-grafito: #1c1a18;
+  --color-marfil: #eae0d5;
+  --color-arena: #d4b896;
+  --color-dorado: #b8922a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-onix font-sans text-lg font-light text-grafito antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-titulo text-balance;
+  }
+  p {
+    @apply text-pretty;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+@utility contenedor {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+}
+
+@utility titulo-seccion {
+  @apply text-4xl leading-[1.05] font-semibold sm:text-5xl lg:text-6xl;
+}
+
+@utility boton {
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 px-6 py-3 text-base font-normal transition-colors duration-300;
+}
+
+/* Costura del bolso del logotipo. Con costura-animada se «cose» al entrar en pantalla. */
+@utility costura {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--color-dorado) 0 10px, transparent 10px 17px);
+}
+
+@keyframes coser {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .costura-animada {
+      animation: coser linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+  }
+}
