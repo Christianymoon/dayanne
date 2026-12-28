@@ -14,9 +14,9 @@ export default function App() {
       <main className="bg-marfil">
         <Hero />
         <Marca />
+        <Instagram />
         <Productos />
         <Fabricacion />
-        <Instagram />
         <Mayoreo />
       </main>
       <Footer />

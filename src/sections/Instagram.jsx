@@ -3,7 +3,7 @@ import { sitio, urlInstagram } from '../config/sitio'
 
 export default function Instagram() {
   return (
-    <section id="instagram" className="bg-marfil py-20 lg:py-32">
+    <section id="instagram" className="bg-marfil py-10 lg:py-16">
       <div className="contenedor">
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
           <h2 className="titulo-seccion">Dayanne en Instagram</h2>
@@ -20,10 +20,10 @@ export default function Instagram() {
         <div className="@container mt-10 lg:mt-14">
           {sitio.instagramVisible ? (
             // Inserción de Instagram: cabecera fija más dos filas de tres fotos cuadradas.
+            // Sin carga diferida: tarda unos segundos y está cerca del inicio.
             <iframe
               src={`${urlInstagram}embed/`}
               title={`Últimas publicaciones de @${sitio.instagram} en Instagram`}
-              loading="lazy"
               scrolling="no"
               className="h-[calc(66.67cqw+10rem)] w-full border-0 bg-white"
             />
