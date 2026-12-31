@@ -21,13 +21,13 @@ React, Vite (JavaScript), Tailwind CSS 4 y Lucide React. Los productos se leen d
 
 ## Secciones
 
-- **Header:** logotipo, enlaces a secciones, botón de contacto, menú móvil.
-- **Hero:** fotografía principal, mensaje, texto breve, CTA a la tienda y CTA de WhatsApp.
+- **Header:** botón de menú a la izquierda, logotipo al centro y WhatsApp a la derecha. Transparente sobre el hero. El menú muestra primero las colecciones (categorías de WooCommerce) y después las secciones.
+- **Hero:** foto de una bolsa a pantalla completa, con la frase encima en la parte baja y enlaces pequeños a la tienda y a WhatsApp.
 - **Marca:** descripción, fabricación propia, atributos reales.
 - **Productos destacados (inicio):** un solo producto y botón «Ver más» a la tienda.
 - **Tienda (página aparte):** foto, modelo, descripción breve, precio solo si está confirmado, consulta por WhatsApp.
 - **Fabricación:** fotos del proceso, materiales, diferenciadores.
-- **Instagram:** cuadrícula con las 6 últimas publicaciones mediante la inserción oficial del perfil. Se actualiza sola. Con `instagramVisible: false` en `sitio.js` muestra placeholders.
+- **Instagram:** cuadrícula con las 6 últimas publicaciones mediante la inserción oficial del perfil. Se actualiza sola. Con `instagramVisible: false` en `sitio.js` se oculta la cuadrícula.
 - **Mayoreo:** mensaje para revendedores y CTA de WhatsApp. Sin mínimos, descuentos ni condiciones inventadas.
 - **Contacto y footer:** WhatsApp, Instagram, información comercial, navegación secundaria, aviso de privacidad.
 
@@ -66,7 +66,7 @@ Mobile-first, enfoque en los productos, espaciado generoso, animaciones sutiles.
 ## Reglas de contenido
 
 - No inventar fotografías, precios, atributos ni condiciones comerciales. Solo información de la propietaria o del manual.
-- Lo que falte se muestra como placeholder claramente identificado.
+- Lo que falte no se muestra en la página; se anota en «Pendiente de la propietaria».
 
 ## Código
 
@@ -90,6 +90,13 @@ Identidad correcta; todas las secciones; enlaces y botones funcionales; mensajes
 - 2026-12-29: todos los productos van en `/tienda`. En el inicio, «Productos destacados» muestra solo uno, con el botón «Ver más» hacia la tienda.
 - 2026-12-30: WordPress pasa de localhost a la nube, `http://159.54.157.118` (solo http).
 - 2026-12-30: el backend pasa a `https://happy-panda-land.wpcomstaging.com` (WordPress.com); sustituye a la IP anterior.
+- 2026-12-31: las descripciones de producto ocupan un espacio fijo de cuatro líneas; «Leer más» muestra el resto.
+- 2026-12-31: cada producto muestra su estatus según WooCommerce: «Disponible», «Por pedido» o «Agotado».
+- 2026-12-31: la tienda tiene un filtro por categorías arriba de los productos; las categorías salen de WooCommerce.
+- 2026-12-31: se quitan todos los avisos de «pendiente» de la página; lo que falte no se muestra (sustituye a los placeholders visibles).
+- 2026-12-31: el menú empieza por La marca y sigue Tienda. La marca está en León, Guanajuato (se indica en el hero).
+- 2026-12-31: encabezado y hero al estilo de las casas de lujo (referencia del usuario: portada móvil de Hermès), con colores, tipografías y fotos propias. Las colecciones van primero en el menú y enlazan a `/tienda?categoria=...`.
+- 2026-12-31: el hero usa una escena de jardín generada con IA (Higgsfield) a partir de la foto real del bolso beige; solo la versión vertical. Original en `Project assets\generadas`. En la tienda se usan únicamente fotos reales.
 
 ## Pendiente de la propietaria
 

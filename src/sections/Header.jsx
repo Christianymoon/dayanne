@@ -1,15 +1,31 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { Menu, MessageCircle, X } from 'lucide-react'
 import logotipo from '../assets/marca/logotipo-arena.svg'
 import EnlaceWhatsApp from '../components/EnlaceWhatsApp'
-import { mensajes, navegacion } from '../config/sitio'
+import { mensajes, navegacion, urlWhatsApp } from '../config/sitio'
+import { useCategorias } from '../hooks/useCategorias'
+import { textoPlano } from '../utils/textoPlano'
 
 export default function Header() {
   const [abierto, setAbierto] = useState(false)
+  const [bajado, setBajado] = useState(false)
   const cerrar = () => setAbierto(false)
-  const { pathname } = useLocation()
-  const actual = (destino) => (destino === pathname ? 'page' : undefined)
+  const { pathname, search } = useLocation()
+  const colecciones = useCategorias().map(({ name, slug }) => ({
+    texto: textoPlano(name),
+    destino: `/tienda?categoria=${slug}`,
+  }))
+
+  // Sobre la foto del inicio el encabezado es transparente; al bajar o abrir el menú, sólido.
+  const transparente = pathname === '/' && !bajado && !abierto
+
+  useEffect(() => {
+    const alBajar = () => setBajado(window.scrollY > 16)
+    alBajar()
+    window.addEventListener('scroll', alBajar, { passive: true })
+    return () => window.removeEventListener('scroll', alBajar)
+  }, [])
 
   useEffect(() => {
     if (!abierto) return
@@ -18,63 +34,66 @@ export default function Header() {
     return () => window.removeEventListener('keydown', alPulsar)
   }, [abierto])
 
-  return (
-    <header className="sticky top-0 z-20 bg-onix text-marfil">
-      <div className="contenedor flex h-20 items-center justify-between gap-6">
-        <Link to="/" onClick={cerrar} className="shrink-0">
-          <img src={logotipo} alt="Dayanne, hecho a mano, piel genuina. Ir al inicio" width="178" height="34" />
-        </Link>
-
-        <nav aria-label="Principal" className="hidden gap-8 lg:flex">
-          {navegacion.map(({ texto, destino }) => (
-            <Link
-              key={destino}
-              to={destino}
-              aria-current={actual(destino)}
-              className="py-3 text-base font-normal decoration-dorado underline-offset-8 transition-colors duration-300 hover:text-arena hover:underline aria-[current=page]:text-arena aria-[current=page]:underline"
-            >
-              {texto}
-            </Link>
-          ))}
-        </nav>
-
-        <EnlaceWhatsApp
-          mensaje={mensajes.general}
-          className="boton hidden border border-arena text-arena hover:bg-arena hover:text-onix lg:inline-flex"
+  const enlaces = (lista) =>
+    lista.map(({ texto, destino }) => (
+      <li key={destino}>
+        <Link
+          to={destino}
+          onClick={cerrar}
+          aria-current={destino === pathname + search ? 'page' : undefined}
+          className="flex min-h-11 items-center font-titulo text-2xl transition-colors duration-300 hover:text-arena aria-[current=page]:text-arena"
         >
-          Contacto
-        </EnlaceWhatsApp>
+          {texto}
+        </Link>
+      </li>
+    ))
 
+  return (
+    <header
+      className={`sticky top-0 z-20 text-marfil transition-colors duration-300 ${transparente ? 'bg-transparent' : 'bg-onix'}`}
+    >
+      <div className="grid h-(--alto-header) grid-cols-[1fr_auto_1fr] items-center gap-3 px-3 sm:px-6 lg:px-10">
         <button
           type="button"
           aria-expanded={abierto}
-          aria-controls="menu-movil"
+          aria-controls="menu"
           aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'}
           onClick={() => setAbierto(!abierto)}
-          className="-mr-3 grid size-12 cursor-pointer place-items-center lg:hidden"
+          className="grid size-11 cursor-pointer place-items-center transition-colors duration-300 hover:text-arena"
         >
-          {abierto ? <X strokeWidth={1.5} /> : <Menu strokeWidth={1.5} />}
+          {abierto ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
         </button>
+
+        <Link to="/" onClick={cerrar}>
+          <img src={logotipo} alt="Dayanne, hecho a mano, piel genuina. Ir al inicio" width="178" height="34" />
+        </Link>
+
+        <a
+          href={urlWhatsApp(mensajes.general)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Contacto por WhatsApp"
+          className="grid size-11 place-items-center justify-self-end transition-colors duration-300 hover:text-arena"
+        >
+          <MessageCircle aria-hidden="true" size={22} strokeWidth={1.5} />
+        </a>
       </div>
 
-      <div
-        id="menu-movil"
-        hidden={!abierto}
-        className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto bg-onix lg:hidden"
-      >
-        <nav aria-label="Menú móvil" className="contenedor flex flex-col pt-4 pb-10">
-          {navegacion.map(({ texto, destino }) => (
-            <Link
-              key={destino}
-              to={destino}
-              aria-current={actual(destino)}
-              onClick={cerrar}
-              className="py-3 font-titulo text-4xl aria-[current=page]:text-arena"
-            >
-              {texto}
-            </Link>
-          ))}
-          <EnlaceWhatsApp mensaje={mensajes.general} onClick={cerrar} className="boton mt-8 bg-arena text-onix">
+      <div hidden={!abierto}>
+        <div aria-hidden="true" onClick={cerrar} className="fixed inset-0 top-(--alto-header) bg-onix/60" />
+        <nav
+          id="menu"
+          aria-label="Principal"
+          className="absolute top-full left-0 h-[calc(100dvh-var(--alto-header))] w-full overflow-y-auto bg-onix px-5 pt-4 pb-10 sm:w-96 sm:px-8 lg:px-12"
+        >
+          {colecciones.length > 0 && (
+            <div className="mb-4 border-b border-arena/40 pb-4">
+              <p id="titulo-colecciones" className="text-sm font-normal text-arena">Colecciones</p>
+              <ul aria-labelledby="titulo-colecciones" className="mt-1">{enlaces(colecciones)}</ul>
+            </div>
+          )}
+          <ul>{enlaces(navegacion)}</ul>
+          <EnlaceWhatsApp mensaje={mensajes.general} onClick={cerrar} className="enlace-chico mt-6 text-arena">
             Escribir por WhatsApp
           </EnlaceWhatsApp>
         </nav>

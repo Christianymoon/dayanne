@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import logo from '../assets/marca/logo-arena.svg'
 import EnlaceWhatsApp from '../components/EnlaceWhatsApp'
-import Pendiente from '../components/Pendiente'
 import { mensajes, navegacion, sitio, urlInstagram } from '../config/sitio'
 
 const enlace = 'inline-flex min-h-11 items-center decoration-dorado underline-offset-8 hover:underline'
@@ -40,24 +39,11 @@ export default function Footer() {
             <h3 className="text-2xl text-arena">Encuéntranos</h3>
             <ul className="mt-2 space-y-2">
               <li>
-                {sitio.instagram ? (
-                  <a
-                    href={urlInstagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={enlace}
-                  >
-                    Instagram: @{sitio.instagram}
-                  </a>
-                ) : (
-                  <Pendiente>Instagram pendiente</Pendiente>
-                )}
+                <a href={urlInstagram} target="_blank" rel="noopener noreferrer" className={enlace}>
+                  Instagram: @{sitio.instagram}
+                </a>
               </li>
-              {sitio.informacionComercial.length ? (
-                sitio.informacionComercial.map((linea) => <li key={linea}>{linea}</li>)
-              ) : (
-                <li><Pendiente>Información comercial pendiente</Pendiente></li>
-              )}
+              {sitio.informacionComercial.map((linea) => <li key={linea}>{linea}</li>)}
             </ul>
           </div>
         </div>
@@ -65,9 +51,11 @@ export default function Footer() {
         <div aria-hidden="true" className="costura mt-16" />
         <div className="mt-8 flex flex-col items-center justify-between gap-6 sm:flex-row">
           <img src={logo} alt="Dayanne, hecho a mano, piel genuina" width="200" height="108" loading="lazy" />
-          <button type="button" onClick={() => aviso.current.showModal()} className={`${enlace} cursor-pointer text-base`}>
-            Aviso de privacidad
-          </button>
+          {sitio.avisoPrivacidad.length > 0 && (
+            <button type="button" onClick={() => aviso.current.showModal()} className={`${enlace} cursor-pointer text-base`}>
+              Aviso de privacidad
+            </button>
+          )}
         </div>
       </div>
 
@@ -78,11 +66,7 @@ export default function Footer() {
       >
         <h2 id="titulo-aviso" className="text-4xl font-semibold">Aviso de privacidad</h2>
         <div className="mt-5 space-y-4">
-          {sitio.avisoPrivacidad.length ? (
-            sitio.avisoPrivacidad.map((parrafo) => <p key={parrafo}>{parrafo}</p>)
-          ) : (
-            <Pendiente>Texto legal pendiente de la propietaria</Pendiente>
-          )}
+          {sitio.avisoPrivacidad.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}
         </div>
         <form method="dialog" className="mt-8">
           <button className="boton cursor-pointer bg-onix text-marfil hover:bg-grafito">Cerrar</button>

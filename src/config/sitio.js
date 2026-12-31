@@ -1,4 +1,4 @@
-// Configuración comercial. Los valores vacíos se muestran como «pendiente» en la página.
+// Configuración comercial. Lo que esté vacío no se muestra en la página.
 
 export const sitio = {
   // Con código de país (52 para México) y solo dígitos.
@@ -10,15 +10,15 @@ export const sitio = {
   instagramVisible: true,
   // Ubicación, horario, correo... Una línea por elemento.
   informacionComercial: [],
-  // Un párrafo por elemento.
+  // Un párrafo por elemento. El enlace del pie aparece cuando hay texto.
   avisoPrivacidad: [],
 }
 
 export const urlInstagram = `https://www.instagram.com/${sitio.instagram}/`
 
 export const navegacion = [
-  { texto: 'Tienda', destino: '/tienda' },
   { texto: 'La marca', destino: '/#marca' },
+  { texto: 'Tienda', destino: '/tienda' },
   { texto: 'Fabricación', destino: '/#fabricacion' },
   { texto: 'Mayoreo', destino: '/#mayoreo' },
 ]

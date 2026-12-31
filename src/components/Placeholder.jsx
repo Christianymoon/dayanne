@@ -1,16 +1,10 @@
 import isotipo from '../assets/marca/isotipo.svg'
 
-// Espacio reservado para una imagen que todavía falta.
-export default function Placeholder({ titulo, detalle, className = '' }) {
+// Ocupa el lugar de la foto en los productos que no tienen.
+export default function Placeholder({ className = '' }) {
   return (
-    <div
-      className={`flex w-full flex-col items-center justify-center gap-3 bg-arena p-4 text-center text-grafito ${className}`}
-    >
+    <div className={`flex w-full items-center justify-center bg-arena p-4 ${className}`}>
       <img src={isotipo} alt="" className="w-1/4 max-w-28 min-w-12" />
-      <p className="text-base leading-snug font-normal italic">
-        {titulo}
-        <span className="block">{detalle}</span>
-      </p>
     </div>
   )
 }

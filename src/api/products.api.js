@@ -7,7 +7,8 @@ export const productsApi = {
 
 
     async getAll(options) {
-        const products = await apiFetch("wp-json/wc/store/v1/products", options)
+        // 100 es el máximo que WooCommerce entrega por petición; sin indicarlo serían 10.
+        const products = await apiFetch("wp-json/wc/store/v1/products?per_page=100", options)
 
         return products.map((product) => ({
             ...product,
@@ -17,6 +18,10 @@ export const productsApi = {
                 srcset: rutaLocal(image.srcset)
             }))
         }))
+    },
+
+    getCategories(options) {
+        return apiFetch("wp-json/wc/store/v1/products/categories", options)
     }
 
 }

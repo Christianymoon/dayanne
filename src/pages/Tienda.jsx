@@ -6,7 +6,7 @@ export default function Tienda() {
       <div className="contenedor">
         <h1 className="titulo-seccion">Tienda</h1>
         <p className="mt-4 max-w-xl text-xl">Elige el modelo que te guste y pregúntanos por WhatsApp.</p>
-        <ListaProductos />
+        <ListaProductos conFiltro />
       </div>
     </section>
   )

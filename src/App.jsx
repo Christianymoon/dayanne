@@ -11,7 +11,7 @@ const titulos = {
 }
 
 export default function App() {
-  const { pathname, hash, key } = useLocation()
+  const { pathname, hash, key, state } = useLocation()
   const tipo = useNavigationType()
   const anterior = useRef(pathname)
 
@@ -26,9 +26,11 @@ export default function App() {
     const behavior = anterior.current === pathname ? 'auto' : 'instant'
     anterior.current = pathname
 
+    // El filtro de la tienda cambia la dirección sin mover la página.
+    if (state?.mantenerPosicion) return
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior })
     else if (tipo !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [pathname, hash, key, tipo])
+  }, [pathname, hash, key, tipo, state])
 
   return (
     <>

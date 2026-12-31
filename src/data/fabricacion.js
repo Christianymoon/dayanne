@@ -1,8 +1,5 @@
-// Texto vacío = se muestra como pendiente de confirmar con la propietaria.
+// Añadir aquí tipo de piel, herrajes e interiores cuando la propietaria los confirme.
 
 export const caracteristicas = [
   { titulo: 'Relieve', texto: 'Flores y hojas marcadas en la piel' },
-  { titulo: 'Tipo de piel', texto: '' },
-  { titulo: 'Herrajes', texto: '' },
-  { titulo: 'Interiores', texto: '' },
 ]

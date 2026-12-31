@@ -17,8 +17,9 @@
 
 @layer base {
   html {
+    --alto-header: 4rem;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: var(--alto-header);
   }
   body {
     @apply bg-onix font-sans text-lg font-light text-grafito antialiased;
@@ -47,6 +48,10 @@
 
 @utility boton {
   @apply inline-flex min-h-12 items-center justify-center gap-2.5 px-6 py-3 text-base font-normal transition-colors duration-300;
+}
+
+@utility enlace-chico {
+  @apply inline-flex min-h-11 items-center gap-2 text-sm font-normal underline decoration-1 underline-offset-8 transition-colors duration-300 hover:text-arena [&_svg]:size-4;
 }
 
 /* Costura del bolso del logotipo. Con costura-animada se «cose» al entrar en pantalla. */

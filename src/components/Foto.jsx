@@ -1,5 +1,3 @@
-import Placeholder from './Placeholder'
-
 // Cada foto se convierte a WebP en varios anchos al compilar.
 const archivos = import.meta.glob('../assets/fotos/*.{jpg,jpeg,png,webp,avif}', {
   eager: true,
@@ -11,11 +9,13 @@ const fotos = Object.fromEntries(
   Object.entries(archivos).map(([ruta, srcset]) => [ruta.split('/').pop().replace(/\.[^.]+$/, ''), srcset]),
 )
 
-// Muestra la foto o, si el archivo aún no existe, un placeholder que dice cuál falta.
+export const existeFoto = (nombre) => nombre in fotos
+
+// Si el archivo aún no existe, no muestra nada.
 export default function Foto({ nombre, alt, sizes = '100vw', prioritaria = false, className = '' }) {
   const srcset = fotos[nombre]
 
-  if (!srcset) return <Placeholder titulo="Foto pendiente" detalle={nombre} className={className} />
+  if (!srcset) return null
 
   return (
     <img
