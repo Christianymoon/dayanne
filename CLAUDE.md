@@ -89,6 +89,7 @@ Identidad correcta; todas las secciones; enlaces y botones funcionales; mensajes
 - 2026-12-29: los productos vienen de la API en localhost:8881; se eliminaron los estáticos. Por ahora la API solo se usa para obtener productos.
 - 2026-12-29: todos los productos van en `/tienda`. En el inicio, «Productos destacados» muestra solo uno, con el botón «Ver más» hacia la tienda.
 - 2026-12-30: WordPress pasa de localhost a la nube, `http://159.54.157.118` (solo http).
+- 2026-12-30: el backend pasa a `https://happy-panda-land.wpcomstaging.com` (WordPress.com); sustituye a la IP anterior.
 
 ## Pendiente de la propietaria
 
