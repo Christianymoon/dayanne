@@ -21,6 +21,12 @@
     scroll-behavior: smooth;
     scroll-padding-top: var(--alto-header);
   }
+  /* Desde tablet el encabezado tiene una segunda fila con el menú. */
+  @media (width >= 48rem) {
+    html {
+      --alto-header: 6.75rem;
+    }
+  }
   body {
     @apply bg-onix font-sans text-lg font-light text-grafito antialiased;
   }

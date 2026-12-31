@@ -10,29 +10,23 @@ export default function Hero() {
       id="inicio"
       className="relative isolate -mt-(--alto-header) flex h-svh min-h-128 flex-col justify-end overflow-hidden bg-onix text-center text-marfil"
     >
-      {/* La foto es vertical: en pantallas anchas va al centro y los lados se llenan con la misma foto desenfocada. */}
+      {/* En horizontal se ven los tres bolsos; en vertical, solo el del centro. */}
       <Foto
         nombre="portada"
-        alt=""
-        sizes="480px"
-        className="absolute inset-0 -z-20 hidden h-full scale-110 object-top blur-xl brightness-75 lg:block"
-      />
-      <Foto
-        nombre="portada"
-        alt="Bolsa de piel color crema con relieve floral sobre una piedra con musgo, en un jardín con agaves y helechos"
+        vertical="portada-vertical"
+        alt="Bolsas de piel con relieve floral sobre la arena de una playa, con el mar al fondo"
         prioritaria
-        sizes="(min-width: 1024px) 92vh, (min-width: 640px) 100vw, 125vw"
-        className="absolute inset-0 -z-10 h-full lg:mx-auto lg:w-[92svh] lg:object-[50%_42%] lg:mask-x-from-65% lg:mask-x-to-100%"
+        sizes="(orientation: portrait) max(100vw, 43vh), max(100vw, 178vh)"
+        className="absolute inset-0 -z-10 h-full object-bottom portrait:object-[50%_69%]"
       />
-      {/* Oscurece la foto arriba y abajo para que se lean el logotipo y la frase. */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-onix/90 to-transparent" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-onix via-onix/70 to-transparent" />
+      {/* Oscurece la parte baja para que se lea la frase. */}
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-88 bg-linear-to-t from-onix via-onix/65 to-transparent md:h-80" />
 
-      <div className="contenedor pb-6 lg:pb-10">
-        <h1 className="mx-auto max-w-3xl text-4xl leading-[1.1] font-semibold sm:text-5xl lg:text-6xl">
+      <div className="contenedor pb-6">
+        <h1 className="mx-auto max-w-3xl text-4xl leading-[1.1] font-semibold sm:text-5xl lg:max-w-none">
           Bolsas de piel genuina, hechas a mano
         </h1>
-        <p className="mx-auto mt-3 max-w-md text-base font-normal lg:text-lg">
+        <p className="mx-auto mt-3 max-w-md text-base font-normal lg:mt-2 lg:max-w-none lg:text-lg">
           Somos una marca mexicana de León, Guanajuato, con fabricación propia.
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-x-8">

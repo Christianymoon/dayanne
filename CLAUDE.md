@@ -21,8 +21,8 @@ React, Vite (JavaScript), Tailwind CSS 4 y Lucide React. Los productos se leen d
 
 ## Secciones
 
-- **Header:** botón de menú a la izquierda, logotipo al centro y WhatsApp a la derecha. Transparente sobre el hero. El menú muestra primero las colecciones (categorías de WooCommerce) y después las secciones.
-- **Hero:** foto de una bolsa a pantalla completa, con la frase encima en la parte baja y enlaces pequeños a la tienda y a WhatsApp.
+- **Header:** logotipo al centro. Sobre el hero es transparente, con logotipo y texto negros; al bajar, fondo negro con texto claro. Desde tablet todo está visible en una sola fila centrada y justificada bajo el logotipo: primero las colecciones y después las secciones. En móvil, botón de menú a la izquierda y WhatsApp a la derecha; el menú muestra primero las colecciones (categorías de WooCommerce) y después las secciones.
+- **Hero:** foto a pantalla completa (tres bolsos en horizontal, solo el beige en vertical), con la frase encima en la parte baja y enlaces pequeños a la tienda y a WhatsApp.
 - **Marca:** descripción, fabricación propia, atributos reales.
 - **Productos destacados (inicio):** un solo producto y botón «Ver más» a la tienda.
 - **Tienda (página aparte):** foto, modelo, descripción breve, precio solo si está confirmado, consulta por WhatsApp.
@@ -97,6 +97,9 @@ Identidad correcta; todas las secciones; enlaces y botones funcionales; mensajes
 - 2026-12-31: el menú empieza por La marca y sigue Tienda. La marca está en León, Guanajuato (se indica en el hero).
 - 2026-12-31: encabezado y hero al estilo de las casas de lujo (referencia del usuario: portada móvil de Hermès), con colores, tipografías y fotos propias. Las colecciones van primero en el menú y enlazan a `/tienda?categoria=...`.
 - 2026-12-31: el hero usa una escena de jardín generada con IA (Higgsfield) a partir de la foto real del bolso beige; solo la versión vertical. Original en `Project assets\generadas`. En la tienda se usan únicamente fotos reales.
+- 2026-12-31: en tablet y monitores el menú no se oculta; colecciones y secciones van juntas en una fila centrada y justificada bajo el logotipo, sin enlaces a los lados. En móvil sigue el menú desplegable.
+- 2026-12-31: el hero pasa a una escena de playa con tres bolsos (rojo, beige y azul), generada con IA a partir de fotos reales; en pantallas verticales se usa el recorte central del bolso beige. Sustituye a la del jardín. Original en `Project assets\generadas`.
+- 2026-12-31: los productos con varias fotos en WooCommerce las muestran en un deslizador (`src/components/FotosProducto.jsx`); con una sola foto no aparecen controles.
 
 ## Pendiente de la propietaria
 

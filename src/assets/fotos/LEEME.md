@@ -13,7 +13,8 @@ El nombre del archivo decide dónde aparece (jpg, jpeg, png, webp o avif, en min
 
 | Nombre | Dónde aparece |
 |---|---|
-| `portada` | Hero |
+| `portada` | Hero en pantallas horizontales (tres bolsos) |
+| `portada-vertical` | Hero en pantallas verticales (bolso beige, recorte de `portada`) |
 | `detalle-costado` | Fabricación |
 
 Las fotos de productos vienen del backend, no de esta carpeta.

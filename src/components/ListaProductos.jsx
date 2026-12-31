@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import EnlaceWhatsApp from './EnlaceWhatsApp'
+import FotosProducto from './FotosProducto'
 import Placeholder from './Placeholder'
 import { mensajes } from '../config/sitio'
 import { useProducts } from '../hooks/useProduct'
@@ -78,19 +79,16 @@ const filaUnica = 'col-span-2 md:grid md:grid-cols-2 md:items-center md:gap-12 l
 function Producto({ producto, unico, titulo: Titulo, className }) {
   const nombre = textoPlano(producto.name)
   const descripcion = textoPlano(producto.short_description || producto.description)
-  const imagen = producto.images[0]
 
   return (
     <li className={`group flex flex-col ${unico ? filaUnica : className}`}>
-      <div className="overflow-hidden">
-        {imagen ? (
-          <img
-            src={imagen.src}
-            srcSet={imagen.srcset || undefined}
+      <div className="min-w-0">
+        {producto.images.length ? (
+          <FotosProducto
+            imagenes={producto.images}
+            nombre={nombre}
             sizes={unico ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'}
-            alt={imagen.alt || nombre}
-            loading="lazy"
-            className={`aspect-4/5 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transform-none ${producto.is_in_stock ? '' : 'opacity-50'}`}
+            className={producto.is_in_stock ? '' : 'opacity-50'}
           />
         ) : (
           <Placeholder className="aspect-4/5" />
