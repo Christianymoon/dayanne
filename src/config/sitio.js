@@ -17,10 +17,10 @@ export const sitio = {
 export const urlInstagram = `https://www.instagram.com/${sitio.instagram}/`
 
 export const navegacion = [
-  { texto: 'La marca', destino: '#marca' },
-  { texto: 'Productos', destino: '#productos' },
-  { texto: 'Fabricación', destino: '#fabricacion' },
-  { texto: 'Mayoreo', destino: '#mayoreo' },
+  { texto: 'Tienda', destino: '/tienda' },
+  { texto: 'La marca', destino: '/#marca' },
+  { texto: 'Fabricación', destino: '/#fabricacion' },
+  { texto: 'Mayoreo', destino: '/#mayoreo' },
 ]
 
 export const mensajes = {

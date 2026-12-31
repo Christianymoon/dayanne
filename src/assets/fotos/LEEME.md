@@ -15,4 +15,5 @@ El nombre del archivo decide dónde aparece (jpg, jpeg, png, webp o avif, en min
 |---|---|
 | `portada` | Hero |
 | `detalle-costado` | Fabricación |
-| `bolsa-*` | Productos destacados (campo `foto` en `src/data/productos.js`) |
+
+Las fotos de productos vienen del backend, no de esta carpeta.

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import EnlaceWhatsApp from '../components/EnlaceWhatsApp'
 import Foto from '../components/Foto'
 import { mensajes } from '../config/sitio'
@@ -13,9 +14,9 @@ export default function Hero() {
           Somos una marca mexicana con fabricación propia. Cada pieza es única y cuida hasta el último detalle.
         </p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a href="#productos" className="boton bg-arena text-onix hover:bg-marfil">
-            Ver productos
-          </a>
+          <Link to="/tienda" className="boton bg-arena text-onix hover:bg-marfil">
+            Ir a la tienda
+          </Link>
           <EnlaceWhatsApp
             mensaje={mensajes.general}
             className="boton border border-arena text-arena hover:bg-arena hover:text-onix"

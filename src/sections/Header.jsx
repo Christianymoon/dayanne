@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import logotipo from '../assets/marca/logotipo-arena.svg'
 import EnlaceWhatsApp from '../components/EnlaceWhatsApp'
@@ -7,6 +8,8 @@ import { mensajes, navegacion } from '../config/sitio'
 export default function Header() {
   const [abierto, setAbierto] = useState(false)
   const cerrar = () => setAbierto(false)
+  const { pathname } = useLocation()
+  const actual = (destino) => (destino === pathname ? 'page' : undefined)
 
   useEffect(() => {
     if (!abierto) return
@@ -18,19 +21,20 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-20 bg-onix text-marfil">
       <div className="contenedor flex h-20 items-center justify-between gap-6">
-        <a href="#inicio" onClick={cerrar} className="shrink-0">
+        <Link to="/" onClick={cerrar} className="shrink-0">
           <img src={logotipo} alt="Dayanne, hecho a mano, piel genuina. Ir al inicio" width="178" height="34" />
-        </a>
+        </Link>
 
         <nav aria-label="Principal" className="hidden gap-8 lg:flex">
           {navegacion.map(({ texto, destino }) => (
-            <a
+            <Link
               key={destino}
-              href={destino}
-              className="py-3 text-base font-normal decoration-dorado underline-offset-8 transition-colors duration-300 hover:text-arena hover:underline"
+              to={destino}
+              aria-current={actual(destino)}
+              className="py-3 text-base font-normal decoration-dorado underline-offset-8 transition-colors duration-300 hover:text-arena hover:underline aria-[current=page]:text-arena aria-[current=page]:underline"
             >
               {texto}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -60,9 +64,15 @@ export default function Header() {
       >
         <nav aria-label="Menú móvil" className="contenedor flex flex-col pt-4 pb-10">
           {navegacion.map(({ texto, destino }) => (
-            <a key={destino} href={destino} onClick={cerrar} className="py-3 font-titulo text-4xl">
+            <Link
+              key={destino}
+              to={destino}
+              aria-current={actual(destino)}
+              onClick={cerrar}
+              className="py-3 font-titulo text-4xl aria-[current=page]:text-arena"
+            >
               {texto}
-            </a>
+            </Link>
           ))}
           <EnlaceWhatsApp mensaje={mensajes.general} onClick={cerrar} className="boton mt-8 bg-arena text-onix">
             Escribir por WhatsApp

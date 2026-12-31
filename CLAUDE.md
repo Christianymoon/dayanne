@@ -10,16 +10,22 @@ Principio rector: una landing page comercial elegante, clara y funcional que pre
 
 ## Tecnología
 
-React, Vite (JavaScript), Tailwind CSS 4 y Lucide React. Sin WordPress, WooCommerce, backend, base de datos ni autenticación.
+React, Vite (JavaScript), Tailwind CSS 4 y Lucide React. Los productos se leen de un backend WordPress con WooCommerce (Store API), **solo lectura**. Sin carrito, pagos ni autenticación.
 
 - `npm run dev` para desarrollar, `npm run build` para compilar.
 
-## Secciones (una sola página)
+## Páginas
+
+- `/` (`src/pages/Inicio.jsx`): secciones de presentación.
+- `/tienda` (`src/pages/Tienda.jsx`): productos del backend, con consulta por WhatsApp.
+
+## Secciones
 
 - **Header:** logotipo, enlaces a secciones, botón de contacto, menú móvil.
-- **Hero:** fotografía principal, mensaje, texto breve, CTA a productos y CTA de WhatsApp.
+- **Hero:** fotografía principal, mensaje, texto breve, CTA a la tienda y CTA de WhatsApp.
 - **Marca:** descripción, fabricación propia, atributos reales.
-- **Productos destacados:** foto, modelo, descripción breve, precio solo si está confirmado, consulta por WhatsApp.
+- **Productos destacados (inicio):** un solo producto y botón «Ver más» a la tienda.
+- **Tienda (página aparte):** foto, modelo, descripción breve, precio solo si está confirmado, consulta por WhatsApp.
 - **Fabricación:** fotos del proceso, materiales, diferenciadores.
 - **Instagram:** cuadrícula con las 6 últimas publicaciones mediante la inserción oficial del perfil. Se actualiza sola. Con `instagramVisible: false` en `sitio.js` muestra placeholders.
 - **Mayoreo:** mensaje para revendedores y CTA de WhatsApp. Sin mínimos, descuentos ni condiciones inventadas.
@@ -33,7 +39,7 @@ React, Vite (JavaScript), Tailwind CSS 4 y Lucide React. Sin WordPress, WooComme
 
 ## Fuera del alcance
 
-Catálogo independiente, páginas de producto, carrito, checkout, pagos, panel administrativo, backend, base de datos, inventario, autenticación, CRM, marketplaces y automatizaciones.
+Páginas individuales de producto, carrito, checkout, pagos, panel administrativo, inventario, autenticación, CRM, marketplaces y automatizaciones.
 
 ## Identidad de marca (respetar estrictamente)
 
@@ -65,7 +71,7 @@ Mobile-first, enfoque en los productos, espaciado generoso, animaciones sutiles.
 ## Código
 
 - `src/config/sitio.js`: WhatsApp, Instagram, información comercial, navegación.
-- `src/data/`: productos y materiales.
+- `src/api/` y `src/hooks/useProduct.js`: productos del backend. La API (`/wp-json`) y las fotos (`/wp-content`) pasan por el dominio de la página: en local con el proxy de `vite.config.js` (dirección en `VITE_API_URL` de `.env`) y en producción con `vercel.json`. Si cambia la dirección de WordPress, actualizar ambos.
 - `src/sections/`: una sección por archivo. `src/components/`: piezas compartidas.
 - `src/styles/index.css`: colores y tipografías de marca.
 - `src/assets/fotos/`: fotografías; el nombre del archivo decide dónde aparecen (ver su `LEEME.md`).
@@ -80,10 +86,13 @@ Identidad correcta; todas las secciones; enlaces y botones funcionales; mensajes
 - 2026-12-28: solo una Home Page. Donde falte una imagen se deja un placeholder visible.
 - 2026-12-28: WhatsApp 477 290 0124, Instagram @dayanne_.oficial (con una sola «f»).
 - 2026-12-28: se publica temporalmente en Vercel, conectado al repositorio de GitHub (rama `main`).
+- 2026-12-29: los productos vienen de la API en localhost:8881; se eliminaron los estáticos. Por ahora la API solo se usa para obtener productos.
+- 2026-12-29: todos los productos van en `/tienda`. En el inicio, «Productos destacados» muestra solo uno, con el botón «Ver más» hacia la tienda.
+- 2026-12-30: WordPress pasa de localhost a la nube, `http://159.54.157.118` (solo http).
 
 ## Pendiente de la propietaria
 
 - Información comercial.
 - Fotografías (lista en `src/assets/fotos/LEEME.md`).
-- Nombres, descripciones y precios de los modelos.
+- Cargar el resto de los modelos en WooCommerce.
 - Materiales y diferenciadores. Texto del aviso de privacidad. Dominio definitivo.

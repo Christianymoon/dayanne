@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/wp-json/:path*", "destination": "http://159.54.157.118/wp-json/:path*" },
+    { "source": "/wp-content/:path*", "destination": "http://159.54.157.118/wp-content/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

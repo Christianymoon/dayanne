@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Link } from 'react-router-dom'
 import logo from '../assets/marca/logo-arena.svg'
 import EnlaceWhatsApp from '../components/EnlaceWhatsApp'
 import Pendiente from '../components/Pendiente'
@@ -29,7 +30,7 @@ export default function Footer() {
             <ul className="mt-2">
               {navegacion.map(({ texto, destino }) => (
                 <li key={destino}>
-                  <a href={destino} className={enlace}>{texto}</a>
+                  <Link to={destino} className={enlace}>{texto}</Link>
                 </li>
               ))}
             </ul>
