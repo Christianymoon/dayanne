@@ -5,6 +5,7 @@ import FotosProducto from './FotosProducto'
 import Placeholder from './Placeholder'
 import { mensajes } from '../config/sitio'
 import { useProducts } from '../hooks/useProduct'
+import { useVariacion } from '../hooks/useVariacion'
 import { textoPlano } from '../utils/textoPlano'
 
 // WooCommerce envía los precios sin decimales: "42000" con 2 decimales son $420.
@@ -76,36 +77,66 @@ function Descripcion({ texto, nombre }) {
 
 const filaUnica = 'col-span-2 md:grid md:grid-cols-2 md:items-center md:gap-12 lg:gap-20'
 
+// Opciones de un producto variable (color, tamaño...), debajo de la foto.
+function Opciones({ atributos, eleccion, alElegir, producto }) {
+  return atributos.map(({ nombre, opciones }) => (
+    <div key={nombre} role="group" aria-label={`${textoPlano(nombre)} de ${producto}`} className="mt-3">
+      <p className="text-sm font-normal">{textoPlano(nombre)}</p>
+      <div className="mt-1.5 flex flex-wrap gap-2">
+        {opciones.map(({ slug, name }) => (
+          <button
+            key={slug}
+            type="button"
+            aria-pressed={eleccion[nombre] === slug}
+            onClick={() => alElegir(nombre, slug)}
+            className="min-h-11 min-w-11 cursor-pointer border border-grafito/30 px-3.5 text-base font-normal transition-colors duration-300 hover:border-onix aria-pressed:border-onix aria-pressed:bg-onix aria-pressed:text-marfil"
+          >
+            {textoPlano(name)}
+          </button>
+        ))}
+      </div>
+    </div>
+  ))
+}
+
 function Producto({ producto, unico, titulo: Titulo, className }) {
+  // actual: el producto o, si tiene variaciones, la que está elegida.
+  const { atributos, eleccion, elegir, actual, detalle } = useVariacion(producto)
   const nombre = textoPlano(producto.name)
-  const descripcion = textoPlano(producto.short_description || producto.description)
+  const modelo = detalle ? `${nombre} (${textoPlano(detalle)})` : nombre
+  const descripcion = textoPlano(actual.short_description || actual.description)
 
   return (
     <li className={`group flex flex-col ${unico ? filaUnica : className}`}>
       <div className="min-w-0">
-        {producto.images.length ? (
+        {actual.images.length ? (
           <FotosProducto
-            imagenes={producto.images}
-            nombre={nombre}
+            // Al cambiar de fotos, el deslizador vuelve a la primera.
+            key={actual.images.map(({ id }) => id).join()}
+            imagenes={actual.images}
+            nombre={modelo}
             sizes={unico ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'}
-            className={producto.is_in_stock ? '' : 'opacity-50'}
+            className={actual.is_in_stock ? '' : 'opacity-50'}
           />
         ) : (
           <Placeholder className="aspect-4/5" />
         )}
+        <Opciones atributos={atributos} eleccion={eleccion} alElegir={elegir} producto={nombre} />
       </div>
       <div className="flex flex-1 flex-col">
         <Titulo className={`mt-4 leading-tight font-semibold ${unico ? 'text-4xl lg:text-5xl' : 'text-2xl sm:text-3xl'}`}>
           {nombre}
         </Titulo>
         <div className={`mt-1.5 text-base leading-snug sm:text-lg sm:leading-snug ${unico ? 'max-w-lg' : ''}`}>
-          <Descripcion texto={descripcion} nombre={nombre} />
+          <Descripcion key={descripcion} texto={descripcion} nombre={nombre} />
         </div>
-        <Precio prices={producto.prices} enOferta={producto.on_sale} />
-        <p className="mt-1 text-base font-normal">{estatus(producto)}</p>
+        <div aria-live="polite">
+          <Precio prices={actual.prices} enOferta={actual.on_sale} />
+          <p className="mt-1 text-base font-normal">{estatus(actual)}</p>
+        </div>
         <EnlaceWhatsApp
-          mensaje={mensajes.producto(nombre)}
-          aria-label={`Consultar ${nombre} por WhatsApp`}
+          mensaje={mensajes.producto(modelo)}
+          aria-label={`Consultar ${modelo} por WhatsApp`}
           className="mt-auto inline-flex min-h-12 items-center gap-2 self-start pt-2 text-base font-normal underline decoration-dorado underline-offset-8 transition-[text-underline-offset] duration-300 hover:underline-offset-4"
         >
           Consultar

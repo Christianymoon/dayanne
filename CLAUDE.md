@@ -22,7 +22,7 @@ React, Vite (JavaScript), Tailwind CSS 4 y Lucide React. Los productos se leen d
 ## Secciones
 
 - **Header:** logotipo al centro. Sobre el hero es transparente, con logotipo y texto negros; al bajar, fondo negro con texto claro. Desde tablet todo está visible en una sola fila centrada y justificada bajo el logotipo: primero las colecciones y después las secciones. En móvil, botón de menú a la izquierda y WhatsApp a la derecha; el menú muestra primero las colecciones (categorías de WooCommerce) y después las secciones.
-- **Hero:** foto a pantalla completa (tres bolsos en horizontal, solo el beige en vertical), con la frase encima en la parte baja y enlaces pequeños a la tienda y a WhatsApp.
+- **Hero:** foto a pantalla completa, tomada de WordPress, con la frase encima en la parte baja y enlaces pequeños a la tienda y a WhatsApp.
 - **Marca:** descripción, fabricación propia, atributos reales.
 - **Productos destacados (inicio):** un solo producto y botón «Ver más» a la tienda.
 - **Tienda (página aparte):** foto, modelo, descripción breve, precio solo si está confirmado, consulta por WhatsApp.
@@ -100,6 +100,9 @@ Identidad correcta; todas las secciones; enlaces y botones funcionales; mensajes
 - 2026-12-31: en tablet y monitores el menú no se oculta; colecciones y secciones van juntas en una fila centrada y justificada bajo el logotipo, sin enlaces a los lados. En móvil sigue el menú desplegable.
 - 2026-12-31: el hero pasa a una escena de playa con tres bolsos (rojo, beige y azul), generada con IA a partir de fotos reales; en pantallas verticales se usa el recorte central del bolso beige. Sustituye a la del jardín. Original en `Project assets\generadas`.
 - 2026-12-31: los productos con varias fotos en WooCommerce las muestran en un deslizador (`src/components/FotosProducto.jsx`); con una sola foto no aparecen controles.
+- 2027-01-01: los productos variables muestran sus atributos debajo de la foto (`src/hooks/useVariacion.js`). Al elegir una opción cambian fotos, descripción, precio, estatus y mensaje de WhatsApp. Si la foto de la variación es la principal del producto se muestra toda la galería; si no, solo la suya.
+- 2027-01-01: los productos sin categoría se agrupan en «Sin categorizar», como en WooCommerce (`SIN_CATEGORIA` en `src/api/products.api.js`; si allá cambia su slug, actualizarlo). La opción solo aparece si hay productos sin clasificar.
+- 2027-01-01: la foto del hero se administra en WordPress: imagen destacada de la página «Fotografía de Inicio» (`src/api/portada.api.js`). Por ahora la misma en todas las pantallas; el usuario avisará cuando haya una horizontal y otra vertical. La escena de la playa queda como respaldo si WordPress no responde.
 
 ## Pendiente de la propietaria
 
